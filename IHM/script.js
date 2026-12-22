@@ -94,3 +94,76 @@ document.querySelectorAll('#utbildning .kurs').forEach((course) => {
     mobile.addEventListener('change', syncLayout);
     syncLayout();
 })();
+
+// Fernache-galleri: långsamma övergångar och manuell bläddring.
+(() => {
+    const carousel = document.querySelector('.fernache-bildspel');
+    if (!carousel) return;
+    const slides = [...carousel.querySelectorAll('.fernache-bilder img')];
+    const controls = carousel.querySelector('.fernache-kontroller');
+    const counter = carousel.querySelector('.fernache-raknare');
+    let index = 0;
+    const visibleCount = 2;
+    if (slides.length <= visibleCount) {
+        slides.forEach(slide => { slide.hidden = false; });
+        controls.hidden = true;
+        return;
+    }
+    controls.hidden = false;
+    function show(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            const position = (i - index + slides.length) % slides.length;
+            slide.hidden = position >= visibleCount;
+            slide.style.order = position;
+        });
+        counter.textContent = `${index + 1}–${Math.min(index + visibleCount, slides.length)} / ${slides.length}`;
+    }
+    const images = carousel.querySelector('.fernache-bilder');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    let hovering = false;
+    let changing = false;
+    async function change(next) {
+        if (changing) return;
+        changing = true;
+        try {
+            if (!reducedMotion.matches && images.animate) {
+                await images.animate([{ opacity: 1 }, { opacity: 0 }], {
+                    duration: 600, easing: 'ease-in-out', fill: 'forwards'
+                }).finished;
+                show(next);
+                images.getAnimations().forEach(animation => animation.cancel());
+                await images.animate([{ opacity: 0 }, { opacity: 1 }], {
+                    duration: 900, easing: 'ease-in-out'
+                }).finished;
+            } else {
+                show(next);
+            }
+        } finally {
+            changing = false;
+        }
+    }
+    function schedule() {
+        clearInterval(timer);
+        const active = !reducedMotion.matches && !hovering && !document.hidden
+            && !carousel.contains(document.activeElement);
+        counter.setAttribute('aria-live', active ? 'off' : 'polite');
+        if (active) timer = setInterval(() => change(index + visibleCount), 7000);
+    }
+    controls.addEventListener('click', (event) => {
+        const action = event.target.closest('button')?.dataset.slide;
+        if (action === 'next' || action === 'previous') {
+            change(index + (action === 'next' ? visibleCount : -visibleCount));
+            schedule();
+        }
+    });
+    carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+    carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+    carousel.addEventListener('focusin', schedule);
+    carousel.addEventListener('focusout', () => setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', schedule);
+    show(0);
+    schedule();
+})();
