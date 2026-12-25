@@ -1785,7 +1785,8 @@ body.morkt #tema { border-color: #fff2b380; color: #fff2b3; border-radius: 999px
 #verktygskompetenser { background: #fff2b3; }
 .info-band { background: #46583e; color: #fff2b3; }
 #hero .hero-knapp, #kontakt .formularknapp { color: #fff2b3; background: #430f13; border-color: #fff2b3; }
-#kompetenser .kompetenslista li:nth-child(odd):not(:last-child) { background: #fff2b3; }
+#kompetenser .kompetenslista li:first-child { background: #fff2b3; }
+#kompetenser .kompetenslista li:nth-child(3) { background: #430f13; color: #fff2b3; }
 #kompetenser .kompetenslista li:nth-child(even) { background: #430f13; color: #fff2b3; }
 .verktygslista li:nth-child(even) { background: #430f13; color: #fff2b3; }
 .verktygslista li:nth-child(1),
@@ -1838,4 +1839,13 @@ body.morkt #om, body.morkt #projekt, body.morkt #kontakt {
 .sidhuvud .logo img { width: 190px; max-height: 94px; }
 @media (max-width: 600px) {
     .sidhuvud .logo img { width: 155px; max-height: 78px; }
+}
+
+/* Centrering av herotext och vänsterställd logotyp på mobil. */
+@media (max-width: 700px) {
+    .sidhuvud .logo { justify-self: start; margin-inline: 0; }
+    #hero .hero-namn { left: 4%; width: 92%; text-align: center; }
+    #hero .hero-text { left: 6%; width: 88%; align-items: center; text-align: center; }
+    #hero .hero-titel { width: 100%; text-align: center; }
+    #hero .hero-knapp { margin-inline: auto; }
 }
