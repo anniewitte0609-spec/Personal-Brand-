@@ -1843,9 +1843,21 @@ body.morkt #om, body.morkt #projekt, body.morkt #kontakt {
 
 /* Centrering av herotext och vänsterställd logotyp på mobil. */
 @media (max-width: 700px) {
+    .sidhuvud { padding-left: 0; border-left: 0; }
     .sidhuvud .logo { justify-self: start; margin-inline: 0; }
-    #hero .hero-namn { left: 4%; width: 92%; text-align: center; }
-    #hero .hero-text { left: 6%; width: 88%; align-items: center; text-align: center; }
+    .sidhuvud .logo { position: relative; width: 85px; height: 68px; overflow: hidden; }
+    .sidhuvud .logo img {
+        position: absolute;
+        left: -25.5px;
+        top: -22.75px;
+        width: 125px;
+        height: 125px;
+        max-width: none;
+        max-height: none;
+    }
+    #hero .hero-innehall { display: grid; align-content: center; justify-items: center; gap: 1rem; }
+    #hero .hero-namn { position: relative; top: auto; left: auto; width: 92%; text-align: center; }
+    #hero .hero-text { position: relative; top: auto; bottom: auto; left: auto; width: 88%; align-items: center; text-align: center; }
     #hero .hero-titel { width: 100%; text-align: center; }
     #hero .hero-knapp { margin-inline: auto; }
 }
