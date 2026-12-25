@@ -106,14 +106,14 @@ document.querySelectorAll('.foto-galleri').forEach(gallery => {
     controls.hidden = false;
     const current = () => Math.round(track.scrollLeft / track.clientWidth);
     function go(index) {
-        const target = Math.max(0, Math.min(photos.length - 1, index));
+        const target = ((index % photos.length) + photos.length) % photos.length;
         track.scrollTo({ left: target * track.clientWidth, behavior: reduced.matches ? 'instant' : 'smooth' });
     }
     function update() {
         const index = current();
         counter.textContent = `${index * 2 + 1}–${Math.min(index * 2 + 2, photoCount)} / ${photoCount}`;
-        controls.querySelector('[data-foto="previous"]').disabled = index === 0;
-        controls.querySelector('[data-foto="next"]').disabled = index === photos.length - 1;
+        controls.querySelector('[data-foto="previous"]').disabled = photos.length < 2;
+        controls.querySelector('[data-foto="next"]').disabled = photos.length < 2;
     }
     controls.addEventListener('click', event => {
         const direction = event.target.closest('button')?.dataset.foto;

@@ -624,17 +624,17 @@ section {
 
 body.morkt {
     --text: #fff2d6;
-    --yta: #60363e;
+    --yta: #430f13;
     --brun: #430f13;
-    --kant: #b48b8b;
+    --kant: #e2e8de;
     --delare: rgba(255, 242, 214, 0.25);
-    background: #60363e;
+    background: #430f13;
 }
 
 body.morkt .formularknapp { color: #430f13; background: #fff2b3; border-color: #fff2b3; }
 body.morkt .sidfot { background: var(--brun); }
 body.morkt .till-toppen { color: #430f13; background: #fff2b3; border-color: #fff2b3; }
-body.morkt .till-toppen:hover { background: #f3dfda; }
+body.morkt .till-toppen:hover { background: #e2e8de; }
 
 @media (max-width: 700px) {
     body { background: var(--yta); }
@@ -1497,7 +1497,7 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
     padding: 2rem 1rem;
     border: 1px solid rgba(67, 15, 19, 0.12);
     border-radius: 22px;
-    background: #f3dfda;
+    background: #e2e8de;
     color: #430f13;
     text-align: center;
     box-shadow: 0 6px 0 rgba(67, 15, 19, 0.07);
@@ -1538,12 +1538,12 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
     padding-block: 0.35rem;
 }
 .sidhuvud .logo img {
-    width: 120px;
-    max-height: 64px;
+    width: 150px;
+    max-height: 76px;
     object-fit: contain;
 }
 @media (max-width: 600px) {
-    .sidhuvud .logo img { width: 104px; max-height: 52px; }
+    .sidhuvud .logo img { width: 125px; max-height: 62px; }
 }
 
 /* Ett sömlöst informationsband mellan header och hero. */
@@ -1684,7 +1684,7 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
     max-width: 380px;
     border: 1px solid rgba(67, 15, 19, 0.12);
     border-radius: 22px;
-    background: #f3dfda;
+    background: #e2e8de;
     color: #430f13;
     box-shadow: 0 6px 0 rgba(67, 15, 19, 0.07);
     transform: rotate(-1.5deg);
@@ -1716,7 +1716,7 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
 /* Färgade kursrader med samma tydliga ordning och utfällning. */
 #utbildning .kurslista { border: 0; display: grid; gap: 1.15rem; }
 #utbildning .kurs {
-    background: #f3dfda;
+    background: #e2e8de;
     color: #430f13;
     border: 1px solid rgba(67, 15, 19, 0.12);
     border-radius: 20px;
@@ -1727,7 +1727,8 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
 #utbildning .kurs:nth-child(5) { background: #e2e8de; }
 #utbildning .kurs:nth-child(3),
 #utbildning .kurs:nth-child(6) { background: #fff2b3; }
-#utbildning .kurs:nth-child(2) { background: #430f13; color: #fff2b3; }
+#utbildning .kurs:nth-child(2),
+#utbildning .kurs:nth-child(5) { background: #430f13; color: #fff2b3; }
 #utbildning .kurs summary { padding: 1.4rem clamp(1rem, 3vw, 2rem); }
 #utbildning .kurs summary::after {
     display: grid;
@@ -1739,7 +1740,8 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
 }
 #utbildning .kurs summary:hover::after { background: #430f13; color: #fff2b3; }
 #utbildning .kurs summary:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
-#utbildning .kurs:nth-child(2) summary:hover::after { background: #fff2b3; color: #430f13; }
+#utbildning .kurs:nth-child(2) summary:hover::after,
+#utbildning .kurs:nth-child(5) summary:hover::after { background: #fff2b3; color: #430f13; }
 #utbildning .kurs-innehall { padding-inline: clamp(1rem, 3vw, 2rem); }
 
 /* Om mig glider över den fasta heron utan ett tomt mellanrum. */
@@ -1752,12 +1754,12 @@ body.morkt .till-toppen:hover { background: #f3dfda; }
 /* Fyll första skärmen fram till dess nederkant. */
 #hero { height: max(440px, calc(100svh - var(--hero-overkant, 140px))); }
 
-/* Mörkläge i varma vinröda och rosabruna toner. */
+/* Mörkläge i varma vinröda och gröna toner. */
 body.morkt #utbildning > h2,
 body.morkt #kompetenser > h2,
 body.morkt #verktygskompetenser > h2 { color: #fff2b3; }
-body.morkt #verktygskompetenser { background: #71434a; }
-body.morkt .info-band { background: #805d64; color: #fff2b3; }
+body.morkt #verktygskompetenser { background: #430f13; }
+body.morkt .info-band { background: #46583e; color: #fff2b3; }
 body.morkt .sidhuvud,
 body.morkt #om,
 body.morkt #projekt,
@@ -1771,7 +1773,69 @@ body.morkt #kontakt .formularknapp {
     background: #fff2b3;
     border-color: #fff2b3;
 }
-body.morkt #kontakt .formularknapp:hover { background: #f3dfda; }
+body.morkt #kontakt .formularknapp:hover { background: #e2e8de; }
 body.morkt .kompetens-kontaktknapp { border-color: #fff2b3; }
 body.morkt .kompetens-kontaktknapp:focus-visible { outline-color: #fff2b3; }
 body.morkt #tema { border-color: #fff2b380; color: #fff2b3; border-radius: 999px; padding: 0.5rem 0.85rem; }
+
+/* Sammanhållen palett: vinrött, grönt och gult. */
+:root { --text: #430f13; --yta: #fff2b3; --kant: #430f13; }
+.sidhuvud, #om, #projekt, #kontakt, .webbplats-sidfot { --text: #fff2b3; color: #fff2b3; }
+#kompetenser { background: #e2e8de; }
+#verktygskompetenser { background: #fff2b3; }
+.info-band { background: #46583e; color: #fff2b3; }
+#hero .hero-knapp, #kontakt .formularknapp { color: #fff2b3; background: #430f13; border-color: #fff2b3; }
+#kompetenser .kompetenslista li:nth-child(odd):not(:last-child) { background: #fff2b3; }
+#kompetenser .kompetenslista li:nth-child(even) { background: #430f13; color: #fff2b3; }
+.verktygslista li:nth-child(even) { background: #430f13; color: #fff2b3; }
+.verktygslista li:nth-child(1),
+.verktygslista li:nth-child(7) { background: #fff2b3; color: #430f13; }
+.verktyg-symbol { border: 0; border-radius: 0; }
+.verktyg-symbol svg { width: 48px; height: 48px; fill: currentColor; }
+#utbildning .kurslista { max-width: 1040px; margin-inline: auto; }
+#utbildning .kurs summary { min-height: 125px; padding: 1.15rem 1.5rem; align-items: center; }
+#utbildning .kurs summary:hover { padding-left: 1.5rem; }
+body.morkt #kompetenser { background: #46583e; }
+@media (max-width: 700px) {
+    #hero .hero-text { top: calc(4% + 13vw + 1rem); bottom: auto; justify-content: flex-start; }
+    #hero .hero-titel { max-width: 100%; font-size: clamp(1.05rem, 4.5vw, 1.8rem); line-height: 1.2; }
+    #hero .hero-portratt { top: calc(4% + 13vw + 6.5rem); height: calc(100% - (4% + 13vw + 6.5rem)); }
+    #utbildning .kurs summary { min-height: 100px; }
+}
+
+/* Ljusgrå sektionsytor och samma gröna accent som informationsbandet. */
+:root { --accent-gron: #46583e; --sektionsgra: #eae7e7; }
+.info-band, body.morkt .info-band { background: var(--accent-gron); }
+#utbildning, #kompetenser, #verktygskompetenser,
+body.morkt #utbildning, body.morkt #kompetenser, body.morkt #verktygskompetenser {
+    background: var(--sektionsgra);
+    --text: #430f13;
+    color: #430f13;
+}
+body.morkt #utbildning > h2,
+body.morkt #kompetenser > h2,
+body.morkt #verktygskompetenser > h2 { color: #430f13; }
+#utbildning .kurs:nth-child(1),
+#utbildning .kurs:nth-child(4),
+#kompetenser .kompetenslista li:nth-child(2),
+#kompetenser .kompetenslista li:nth-child(4),
+.verktygslista li:nth-child(3),
+.verktygslista li:nth-child(5) {
+    background: var(--accent-gron);
+    color: #fff2b3;
+}
+#om, #projekt, #kontakt,
+body.morkt #om, body.morkt #projekt, body.morkt #kontakt {
+    --text: #fff;
+    color: #fff;
+}
+#kontakt .formularknapp, body.morkt #kontakt .formularknapp {
+    color: #fff;
+    background: #430f13;
+    border-color: #fff;
+}
+#kontakt .formularknapp:hover, body.morkt #kontakt .formularknapp:hover { background: #46583e; }
+.sidhuvud .logo img { width: 190px; max-height: 94px; }
+@media (max-width: 600px) {
+    .sidhuvud .logo img { width: 155px; max-height: 78px; }
+}
