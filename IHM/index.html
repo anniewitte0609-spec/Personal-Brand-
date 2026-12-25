@@ -33,7 +33,7 @@
         <nav aria-label="Huvudmeny">
             <ul>
                 <li><a href="#om">Om mig</a></li>
-                <li><a href="#utbildning">Utbildning</a></li>
+                <li><a href="#utbildning">Kurser</a></li>
                 <li><a href="#projekt">Projekt</a></li>
                 <li><a href="#kompetenser">Kompetenser</a></li>
                 <li><a href="#kontakt">Kontakta mig</a></li>
@@ -41,18 +41,27 @@
         </nav>
         <button id="tema" type="button" hidden>Byt till mörkt läge</button>
     </header>
+    <div class="info-band" tabindex="0" role="region" aria-label="Göteborg. LIA våren 2027, 15 mars - 6 juni. Sociala medier, Content creation.">
+        <div class="info-band-spar" aria-hidden="true">
+            <div class="info-band-grupp">
+                <span>Göteborg</span><span class="info-band-punkt">✦</span>
+                <span>LIA våren 2027 15 mars - 6 juni</span><span class="info-band-punkt">✦</span>
+                <span>Sociala medier, Content creation</span><span class="info-band-punkt">✦</span>
+            </div>
+            <div class="info-band-grupp">
+                <span>Göteborg</span><span class="info-band-punkt">✦</span>
+                <span>LIA våren 2027 15 mars - 6 juni</span><span class="info-band-punkt">✦</span>
+                <span>Sociala medier, Content creation</span><span class="info-band-punkt">✦</span>
+            </div>
+        </div>
+    </div>
     <section id="hero" class="hero" aria-label="Introduktion">
         <div class="hero-innehall">
+            <h1 class="hero-namn">ANNIE WITTE</h1>
+            <img src="img/hero-annie-wide.png" alt="Annie Witte sittande i en stol mot ljus bakgrund" class="hero-portratt" width="2078" height="757" fetchpriority="high">
             <div class="hero-text">
-                <h1 class="hero-rubrik">
-                    <span class="hero-namn">Annie Witte</span>
-                    <span class="hero-titel">Digital Marketing Specialist</span>
-                </h1>
-                <a class="hero-knapp" href="#kontakt">Maila mig</a>
-            </div>
-            <div class="hero-bild-omslag">
-                <img src="img/hero-annie-landscape.png" alt="Porträtt av Annie Witte – Digital Marketing Specialist"
-                    class="hero-bild">
+                <p class="hero-titel">Digital Marketing Specialist</p>
+                <a class="hero-knapp" href="#kontaktformular">Kontakta mig</a>
             </div>
         </div>
     </section>
@@ -70,31 +79,13 @@
                         och vad som skapar bra kundupplevelser. Jag vill ta med mig den förståelsen in i
                         marknadsföringen och hjälpa företag, stora som små, att hitta sin röst, nå rätt målgrupp och
                         lyfta fram det som gör dem unika.</p>
-                    <details class="om-mer">
-                        <summary>Läs mer om mig</summary>
-                        <div class="om-mer-text">
-                            <p>För mig möts kreativitet och strategi i digital marknadsföring. Under min utbildning på
-                                IHM får jag utforska hur allt från innehåll och kanalval till analys bidrar till att
-                                bygga ett varumärke. Jag vill förstå både vad som fångar uppmärksamheten och vad som
-                                gör att någon väljer att stanna kvar.</p>
-                            <p>I mitt eget modeföretag Fernache får jag omsätta mitt intresse för visuellt innehåll
-                                i praktiken. Jag har bland annat skapat modebilder med hjälp av AI och utforskat
-                                olika miljöer, uttryck och stilar för att hitta en känsla som passar varumärket.
-                                Arbetet ger mig utrymme att kombinera idéutveckling med konkret bildskapande.</p>
-                            <p>Erfarenheten från butik ger mig samtidigt ett nära perspektiv på kunden. I mötet
-                                med människor får jag öva på att lyssna, förstå behov och anpassa kommunikationen.
-                                Det är erfarenheter jag vill ta med mig när jag skapar innehåll och utvecklar
-                                marknadsföring för olika målgrupper.</p>
-                            <p>Framåt vill jag fortsätta utvecklas inom digital marknadsföring och bidra med
-                                innehåll som förenar varumärkets personlighet med det som är relevant för kunden.</p>
-                        </div>
-                    </details>
+                    <a class="om-kontaktlank" href="mer-om-mig.html">Mer om mig</a>
                 </div>
                 <img src="img/om-mig.png" alt="Porträtt av Annie Witte" class="om-bild">
             </div>
         </section>
         <section id="utbildning">
-            <h2>Utbildning</h2>
+            <h2>KURSER</h2>
             <div class="kurslista">
                 <details class="kurs">
                     <summary>Marknadsföring</summary>
@@ -185,49 +176,80 @@
                 <h2 class="projekt-huvudrubrik">Mina Projekt</h2>
                 <article class="fernache-projekt">
                     <div class="fernache-intro">
-                        <h3>Digital modevisualisering</h3>
-                        <p>Jag har skapat olika modebilder med hjälp av AI för ett modeföretag. Här har jag fått utforska kreativt bildskapande och testa olika uttryck, miljöer och stilar för att ta fram bilder som passar varumärkets känsla och estetik.</p>
+                        <h3>AI-skapade modebilder för Fernache</h3>
                     </div>
-                    <div class="fernache-bildspel" role="region" aria-roledescription="bildspel" aria-label="AI-modebilder för Fernache">
-                        <div class="fernache-bilder">
-                            <img src="img/fernache-front.webp" alt="AI-skapad modebild för Fernache: modellen framifrån i svart t-shirt med vit Fernache-logga." width="1045" height="1506">
-                            <img src="img/fernache-t-shirt.png" alt="AI-skapad modebild för Fernache: svart Wall Street-t-shirt sedd bakifrån mot ljus studiobakgrund." width="1122" height="1402">
-                            <img src="img/fernache-lifestyle.webp" alt="AI-skapad modebild för Fernache: modell i svart Wall Street-t-shirt i en träklädd miljö." width="1122" height="1402" hidden>
-                            <img src="img/fernache-detalj.webp" alt="AI-skapad närbild för Fernache: porträtt och den vita loggan på den svarta t-shirten." width="1045" height="1506" hidden>
-                            <img src="img/fernache-marinbla-front.webp" alt="AI-skapad modebild för Fernache: modell framifrån i marinblå t-shirt med vit logga och ljusa byxor." width="1045" height="1506" hidden>
-                            <img src="img/fernache-marinbla-bak.webp" alt="AI-skapad modebild för Fernache: marinblå t-shirt med Wall Street-tryck sedd bakifrån." width="1045" height="1506" hidden>
-                            <img src="img/fernache-vit-front.webp" alt="AI-skapad modebild för Fernache: modell framifrån i vit t-shirt med svart logga och mörkblå jeans." width="1045" height="1506" hidden>
-                            <img src="img/fernache-vit-bak.webp" alt="AI-skapad modebild för Fernache: vit t-shirt med Wall Street-tryck sedd bakifrån, tillsammans med mörkblå jeans." width="1045" height="1506" hidden>
+                    <div class="foto-galleri" role="region" aria-label="AI-modebilder för Fernache">
+                        <div class="foto-spar" tabindex="0" aria-label="Svep eller använd piltangenterna för att bläddra mellan fotona">
+                            <div class="foto-par">
+                                <img src="img/fernache-front.webp" alt="AI-skapad modebild för Fernache: modellen framifrån i svart t-shirt med vit Fernache-logga." width="1045" height="1506" loading="lazy" draggable="false">
+                                <img src="img/fernache-t-shirt.png" alt="AI-skapad modebild för Fernache: svart Wall Street-t-shirt sedd bakifrån mot ljus studiobakgrund." width="1122" height="1402" loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/fernache-lifestyle.webp" alt="AI-skapad modebild för Fernache: modell i svart Wall Street-t-shirt i en träklädd miljö." width="1122" height="1402" loading="lazy" draggable="false">
+                                <img src="img/fernache-detalj.webp" alt="AI-skapad närbild för Fernache: porträtt och den vita loggan på den svarta t-shirten." width="1045" height="1506" loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/fernache-marinbla-front.webp" alt="AI-skapad modebild för Fernache: modell framifrån i marinblå t-shirt med vit logga och ljusa byxor." width="1045" height="1506" loading="lazy" draggable="false">
+                                <img src="img/fernache-marinbla-bak.webp" alt="AI-skapad modebild för Fernache: marinblå t-shirt med Wall Street-tryck sedd bakifrån." width="1045" height="1506" loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/fernache-vit-front.webp" alt="AI-skapad modebild för Fernache: modell framifrån i vit t-shirt med svart logga och mörkblå jeans." width="1045" height="1506" loading="lazy" draggable="false">
+                                <img src="img/fernache-vit-bak.webp" alt="AI-skapad modebild för Fernache: vit t-shirt med Wall Street-tryck sedd bakifrån, tillsammans med mörkblå jeans." width="1045" height="1506" loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/rod-kashmir-zip-troja.webp" alt="AI-skapad modebild för Fernache: Modell i röd zipkofta framifrån." width="1045" height="1506" loading="lazy" draggable="false">
+                                <img src="img/rod-kashmir-zip-troja-bak.webp" alt="AI-skapad modebild för Fernache: Röd zipkofta sedd bakifrån." width="1045" height="1506" loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/modell-rod-kashmir_lifestyle.webp" alt="AI-skapad modebild för Fernache: Modell i röd kofta framför en trävägg." width="1059" height="1485" loading="lazy" draggable="false">
+                                <img src="img/rod-kashmir-zip-troja-helkropp.webp" alt="AI-skapad modebild för Fernache: Helkroppsbild med röd kofta och ljusa byxor." width="1045" height="1506" loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/modell_kofta_miljobild.webp" alt="AI-skapad modebild för Fernache: Modell i beige kofta i en grönskande miljö." width="1045" height="1506" loading="lazy" draggable="false">
+                                <img src="img/modell_kofta_vit_tshirt.webp" alt="AI-skapad modebild för Fernache: Beige kofta med vit t-shirt i studio." width="1044" height="1507" loading="lazy" draggable="false">
+                            </div>
                         </div>
-                        <div class="fernache-kontroller" hidden>
-                            <button type="button" data-slide="previous" aria-label="Föregående bildpar">←</button>
-                            <span class="fernache-raknare" aria-live="polite">1–2 / 8</span>
-                            <button type="button" data-slide="next" aria-label="Nästa bildpar">→</button>
+                        <div class="foto-kontroller fernache-kontroller" hidden>
+                            <button type="button" data-foto="previous" aria-label="Föregående bildpar">←</button>
+                            <span class="foto-raknare" aria-live="polite">1–2 / 14</span>
+                            <button type="button" data-foto="next" aria-label="Nästa bildpar">→</button>
                         </div>
                     </div>
                 </article>
-                <div class="projekt-rutnat">
-                    <article class="projekt-kolumn">
-                        <span class="projekt-nummer">01</span>
-                        <h3 class="projekt-titel">Marknadsplan för ett fiktivt företag</h3>
-                        <p class="projekt-beskrivning">En kursuppgift där jag tog fram en marknadsplan för ett fiktivt
-                            företag och planerade dess marknadsföring för ett helt år. Projektet utvecklade mina
-                            kunskaper inom strategiskt tänkande, målformulering, målgruppsanalys och
-                            marknadsföringsstrategi.</p>
-                    </article>
-                    <article class="projekt-kolumn">
-                        <span class="projekt-nummer">02</span>
-                        <h3 class="projekt-titel">Utveckling av affärsidé och hemsida</h3>
-                        <p class="projekt-beskrivning">Ett grupprojekt där vi utvecklade en affärsidé och skapade en
-                            tillhörande hemsida. Jag fick praktisk erfarenhet av AI inom webbutveckling, promptskrivning
-                            och konceptutveckling samt stärkte mina färdigheter inom kreativ problemlösning, UX och
-                            samarbete.</p>
-                    </article>
-                </div>
+                <article class="inredning-projekt">
+                    <div class="fernache-intro">
+                        <h3>EDEN UF</h3>
+                    </div>
+                    <div class="foto-galleri" role="region" aria-label="Projektbilder – EDEN UF">
+                        <div class="foto-spar" tabindex="0" aria-label="Svep eller använd piltangenterna för att bläddra mellan fotona">
+                            <div class="foto-par">
+                                <img src="img/projekt-vaskor-2715.jpeg" alt="Modell med blå volangväska vid en stenpelare." loading="lazy" draggable="false">
+                                <img src="img/projekt-vaskor-2792.jpeg" alt="Kollektion av blå jeansväskor och små accessoarer på en stentrappa." loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/projekt-vaskor-2682.jpeg" alt="Modell med blå jeansväska på en stentrappa." loading="lazy" draggable="false">
+                                <img src="img/projekt-vaskor-2738.jpeg" alt="Närmare vy av den blå volangväskan tillsammans med en svart outfit." loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/projekt-vaskor-9891.jpeg" alt="Modell med brun volangväska vid handtaget på en träport." loading="lazy" draggable="false">
+                                <img src="img/projekt-vaskor-9893.jpeg" alt="Närbild av en brun volangväska tillsammans med en svart outfit framför en träport." loading="lazy" draggable="false">
+                            </div>
+                            <div class="foto-par">
+                                <img src="img/projekt-vaskor-9884.jpeg" alt="Moodboard med ljus volangväska, modebilder och illustration." loading="lazy" draggable="false">
+                                <img src="img/projekt-vaskor-9885.jpeg" alt="Moodboard med brun volangväska och modeinspiration i bruna toner." loading="lazy" draggable="false">
+                            </div>
+                        </div>
+                        <div class="foto-kontroller fernache-kontroller" hidden>
+                            <button type="button" data-foto="previous" aria-label="Föregående bildpar">←</button>
+                            <span class="foto-raknare" aria-live="polite">1–2 / 8</span>
+                            <button type="button" data-foto="next" aria-label="Nästa bildpar">→</button>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
         <section id="kompetenser">
-            <h2>Kompetenser</h2>
+            <h2>KOMPETENSER</h2>
             <ul class="kompetenslista">
                 <li>
                     <span class="kompetensikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -239,25 +261,6 @@
                         </svg></span>
                     <h3>Digital strategi</h3>
                     <p>Planera marknadsföring utifrån mål, målgrupp och kundens köpresa.</p>
-                </li>
-                <li>
-                    <span class="kompetensikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-                            focusable="false">
-                            <circle cx="10" cy="10" r="6" />
-                            <path d="m15 15 6 6M7 12l3-4 3 2" />
-                        </svg></span>
-                    <h3>Sökmotoroptimering / SEO</h3>
-                    <p>Analysera webbplatser och identifiera förbättringar som stärker synligheten i sök.</p>
-                </li>
-                <li>
-                    <span class="kompetensikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-                            focusable="false">
-                            <path d="M3 10v4h4l10 5V5L7 10H3Zm4 4 2 6h3l-2-5M20 9l2-1m-2 7 2 1" />
-                        </svg></span>
-                    <h3>Paid media / SEM</h3>
-                    <p>Planera och följa upp annonsering i sökmotorer och sociala medier.</p>
                 </li>
                 <li>
                     <span class="kompetensikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -297,26 +300,19 @@
                     <h3>Storytelling och varumärke</h3>
                     <p>Skapa berättelser som förmedlar varumärkets identitet och engagerar målgruppen.</p>
                 </li>
-                <li>
-                    <span class="kompetensikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-                            focusable="false">
-                            <rect x="3" y="3" width="18" height="18" rx="2" />
-                            <circle cx="8" cy="8" r="2" />
-                            <path d="m3 17 5-5 4 4 4-6 5 7" />
-                        </svg></span>
-                    <h3>Canva</h3>
-                    <p>Skapa visuellt innehåll för sociala medier, presentationer och marknadsföring.</p>
-                </li>
-                <li>
-                    <span class="kompetensikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-                            focusable="false">
-                            <path d="M5 7h14l2 14H3L5 7Zm3 1V6a4 4 0 0 1 8 0v2" />
-                        </svg></span>
-                    <h3>Shopify</h3>
-                    <p>Arbeta med produkter, innehåll och butikens utformning i Shopify.</p>
-                </li>
+            </ul>
+            <a class="kompetens-kontaktknapp" href="#kontaktformular">Vill du veta mer? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section id="verktygskompetenser" aria-labelledby="verktyg-rubrik">
+            <h2 id="verktyg-rubrik">VERKTYGSKOMPETENSER</h2>
+            <ul class="verktygslista">
+                <li><span class="verktyg-symbol" aria-hidden="true">✦</span><h3>Canva</h3><p>Design &amp; idéer</p></li>
+                <li><span class="verktyg-symbol" aria-hidden="true">↗</span><h3>Shopify</h3><p>Digital butik</p></li>
+                <li><span class="verktyg-symbol" aria-hidden="true">✂</span><h3>CapCut</h3><p>Klipp &amp; berättelser</p></li>
+                <li><span class="verktyg-symbol" aria-hidden="true">♪</span><h3>TikTok</h3><p>Video &amp; trender</p></li>
+                <li><span class="verktyg-symbol" aria-hidden="true">◎</span><h3>Instagram</h3><p>Bild &amp; inspiration</p></li>
+                <li><span class="verktyg-symbol" aria-hidden="true">☻</span><h3>Facebook</h3><p>Innehåll &amp; gemenskap</p></li>
+                <li><span class="verktyg-symbol" aria-hidden="true">⚡</span><h3>Snapchat</h3><p>Ögonblick &amp; stories</p></li>
             </ul>
         </section>
         <section id="kontakt">

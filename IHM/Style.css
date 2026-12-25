@@ -13,7 +13,7 @@ html { scroll-behavior: smooth; }
 body {
     margin: 0;
     color: var(--text);
-    background: var(--yta);
+    background: #eae7e7;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
     line-height: 1.55;
@@ -182,7 +182,7 @@ section {
 .om-innehall {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(2.5rem, 7vw, 8rem);
     max-width: 940px;
     margin: 0 auto;
@@ -623,18 +623,18 @@ section {
 }
 
 body.morkt {
-    --text: #f4f0e8;
-    --yta: #242019;
+    --text: #fff2d6;
+    --yta: #60363e;
     --brun: #430f13;
-    --kant: #f4f0e8;
-    --delare: rgba(244, 240, 232, 0.28);
-    background: #15130f;
+    --kant: #b48b8b;
+    --delare: rgba(255, 242, 214, 0.25);
+    background: #60363e;
 }
 
-body.morkt .formularknapp { color: #15130f; background: #f4f0e8; border-color: #f4f0e8; }
+body.morkt .formularknapp { color: #430f13; background: #fff2b3; border-color: #fff2b3; }
 body.morkt .sidfot { background: var(--brun); }
-body.morkt .till-toppen { color: #15130f; background: #ffffff; border-color: #ffffff; }
-body.morkt .till-toppen:hover { background: #f4f0e8; }
+body.morkt .till-toppen { color: #430f13; background: #fff2b3; border-color: #fff2b3; }
+body.morkt .till-toppen:hover { background: #f3dfda; }
 
 @media (max-width: 700px) {
     body { background: var(--yta); }
@@ -652,7 +652,7 @@ body.morkt .till-toppen:hover { background: #f4f0e8; }
     .hero-namn { font-size: clamp(4.2rem, 21vw, 6rem); }
     section { padding: 4rem 1.5rem; }
     .om-innehall { grid-template-columns: 1fr; gap: 2rem; }
-    .om-bild { max-width: 420px; max-height: none; }
+    .om-bild { max-width: 420px; max-height: none; grid-row: 1; }
     #projekt {
         padding: 3.5rem 1.25rem;
     }
@@ -726,7 +726,7 @@ body.morkt .till-toppen:hover { background: #f4f0e8; }
     main {
         position: relative;
         z-index: 2;
-        margin-top: 45vh;
+        margin-top: 0;
     }
 
     #om {
@@ -1414,9 +1414,9 @@ body.morkt .till-toppen:hover { background: #f4f0e8; }
 #kontakt .webbplats-sidfot { padding-bottom: 5rem; }
 
 /* Fördjupad presentation som öppnas med mus eller tangentbord. */
-#om .om-mer { margin-top: 1.5rem; }
-#om .om-mer summary {
-    display: list-item;
+#om .om-kontaktlank {
+    display: block;
+    margin-top: 1.5rem;
     width: fit-content;
     padding: 0.6rem 0;
     cursor: pointer;
@@ -1424,7 +1424,354 @@ body.morkt .till-toppen:hover { background: #f4f0e8; }
     text-decoration: underline;
     text-underline-offset: 0.25em;
 }
-#om .om-mer summary:hover { text-decoration-thickness: 2px; }
-#om .om-mer summary:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+#om .om-kontaktlank:hover { text-decoration-thickness: 2px; }
+#om .om-kontaktlank:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+/* Svepbart fotogalleri för inredningsprojektet. */
+.inredning-projekt { margin-bottom: clamp(4rem, 8vw, 7rem); }
+.foto-galleri { max-width: 860px; margin-inline: auto; }
+.foto-spar {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 55%) transparent;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+}
+.foto-spar img {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: clamp(300px, 60vw, 580px);
+    object-fit: contain;
+    scroll-snap-align: start;
+    user-select: none;
+}
+.foto-spar:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.foto-spar.drar { cursor: grabbing; scroll-snap-type: none; }
+.foto-kontroller[hidden] { display: none; }
+
+/* EDEN UF: två bilder per svep, i samma bredd som Fernache. */
+.foto-par {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    scroll-snap-align: start;
+}
+.foto-par img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    scroll-snap-align: none;
+}
+
+#utbildning > h2,
+#kompetenser > h2 {
+    color: #430f13;
+    font-size: clamp(2.6rem, 7vw, 7rem);
+    text-transform: uppercase;
+}
+
+#verktygskompetenser > h2 {
+    color: #430f13;
+    font-size: clamp(1.65rem, 5vw, 5.5rem);
+    overflow-wrap: anywhere;
+    margin-bottom: 2.5rem;
+}
+.verktygslista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.verktygslista li {
+    flex: 1 1 190px;
+    max-width: 260px;
+    padding: 2rem 1rem;
+    border: 1px solid rgba(67, 15, 19, 0.12);
+    border-radius: 22px;
+    background: #f3dfda;
+    color: #430f13;
+    text-align: center;
+    box-shadow: 0 6px 0 rgba(67, 15, 19, 0.07);
+    transform: rotate(-2deg);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.verktygslista li:nth-child(even) { background: #fff2b3; transform: rotate(2deg); }
+.verktygslista li:nth-child(3n) { background: #e2e8de; }
+.verktygslista li:nth-child(4) { background: #430f13; color: #fff2b3; }
+.verktyg-symbol {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font: 2rem/1 Arial, sans-serif;
+}
+.verktygslista h3 { margin: 0 0 0.5rem; color: inherit; font-size: 1.8rem; }
+.verktygslista p { margin: 0; color: inherit; font-size: 0.85rem; }
+@media (hover: hover) {
+    .verktygslista li:hover { transform: translateY(-7px) rotate(0); box-shadow: 0 13px 0 rgba(67, 15, 19, 0.07); }
+}
+@media (max-width: 480px) {
+    .verktygslista { gap: 1rem; }
+    .verktygslista li { flex-basis: 120px; padding: 1.5rem 0.65rem; }
+    .verktygslista h3 { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .verktygslista li { transition: none; transform: none; }
+    .verktygslista li:nth-child(even), .verktygslista li:hover { transform: none; }
+}
+
+/* Kompaktare sidhuvud med mindre luft runt logotypen. */
+.sidhuvud {
+    min-height: 56px;
+    padding-block: 0.35rem;
+}
+.sidhuvud .logo img {
+    width: 120px;
+    max-height: 64px;
+    object-fit: contain;
+}
+@media (max-width: 600px) {
+    .sidhuvud .logo img { width: 104px; max-height: 52px; }
+}
+
+/* Ett sömlöst informationsband mellan header och hero. */
+.info-band {
+    overflow: hidden;
+    background: #a6a6a6;
+    color: #fff2b3;
+    padding: 20px 0;
+    border: 0;
+}
+.info-band-spar {
+    display: flex;
+    width: max-content;
+    animation: info-band-rulla 32s linear infinite;
+}
+.info-band-grupp {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    min-width: 100vw;
+    gap: clamp(40px, 5vw, 80px);
+    padding-inline: clamp(20px, 2.5vw, 40px);
+    box-sizing: border-box;
+    white-space: nowrap;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.info-band-punkt { display: none; }
+.info-band:hover .info-band-spar,
+.info-band:focus-within .info-band-spar { animation-play-state: paused; }
+.info-band:focus-visible { outline: 2px solid #fff2b3; outline-offset: -3px; }
+@keyframes info-band-rulla {
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .info-band-spar { animation: none; width: 100%; }
+    .info-band-grupp { min-width: 0; width: 100%; flex-wrap: wrap; white-space: normal; gap: 12px 24px; }
+    .info-band-grupp + .info-band-grupp { display: none; }
+}
+
+/* Stor rubrik bakom porträttet; nederkanten beskärs före foten. */
+#hero {
+    isolation: isolate;
+    overflow: hidden;
+    background: #eeeded;
+    height: clamp(470px, 43vw, 900px);
+    padding: 0;
+    border: 0;
+}
+#hero .hero-innehall { position: relative; display: block; width: 100%; height: 100%; }
+#hero .hero-namn {
+    position: absolute;
+    z-index: 1;
+    top: 3%;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    color: var(--brun);
+    font-size: min(14vw, 21rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: none;
+}
+#hero .hero-portratt {
+    position: absolute;
+    inset: clamp(20px, 2vw, 40px) 0 0;
+    z-index: 0;
+    width: 100%;
+    height: calc(100% - clamp(20px, 2vw, 40px));
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+}
+#hero .hero-text {
+    position: absolute;
+    z-index: 3;
+    left: 6%;
+    bottom: 13%;
+    width: 33%;
+    padding: 0;
+    margin: 0;
+    align-items: flex-start;
+    text-align: left;
+    text-shadow: none;
+}
+#hero .hero-titel {
+    color: #430f13;
+    max-width: 13ch;
+    font-size: clamp(1.5rem, 3.2vw, 3.5rem);
+    margin: 0;
+    text-shadow: none;
+}
+#hero .hero-knapp { margin: 1.5rem 0 0; color: #fff; background: #430f13; border-color: #430f13; }
+@media (max-width: 700px) {
+    #hero { height: 540px; }
+    #hero .hero-namn { top: 4%; left: 4%; width: 92%; font-size: 13vw; }
+    #hero .hero-portratt { object-position: 70% top; }
+    #hero .hero-text { left: 6%; bottom: 4%; width: 88%; }
+    #hero .hero-titel { max-width: none; font-size: clamp(1.2rem, 4.5vw, 1.8rem); }
+    #hero .hero-knapp { margin-top: 0.8rem; }
+}
+
 #om .om-mer-text { padding-top: 0.75rem; }
-#om .om-mer[open] .om-mer-text p + p { margin-top: 1rem; }
+#om .om-mer-text p + p { margin-top: 1rem; }
+.kompetens-kontaktknapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    padding: 1rem 1.5rem;
+    background: #430f13;
+    color: #fff2b3;
+    border: 1px solid #430f13;
+    text-decoration: none;
+    font-weight: 600;
+}
+.kompetens-kontaktknapp:hover { background: #64232a; }
+.kompetens-kontaktknapp:focus-visible { outline: 2px solid #430f13; outline-offset: 4px; }
+
+/* Kompetenser i samma lekfulla kortstil som verktygen. */
+#kompetenser .kompetenslista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+#kompetenser .kompetenslista li {
+    flex: 1 1 260px;
+    max-width: 380px;
+    border: 1px solid rgba(67, 15, 19, 0.12);
+    border-radius: 22px;
+    background: #f3dfda;
+    color: #430f13;
+    box-shadow: 0 6px 0 rgba(67, 15, 19, 0.07);
+    transform: rotate(-1.5deg);
+}
+#kompetenser .kompetenslista li:nth-child(even) {
+    background: #fff2b3;
+    transform: rotate(1.5deg);
+}
+#kompetenser .kompetenslista li:nth-child(3) { background: #e2e8de; }
+#kompetenser .kompetenslista li:last-child { background: #430f13; color: #fff2b3; }
+#kompetenser .kompetenslista h3,
+#kompetenser .kompetenslista p { color: inherit; }
+#kompetenser .kompetensikon {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #kompetenser .kompetenslista li:hover {
+        transform: translateY(-7px) rotate(0);
+        box-shadow: 0 13px 0 rgba(67, 15, 19, 0.07);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #kompetenser .kompetenslista li,
+    #kompetenser .kompetenslista li:nth-child(even) { transform: none; transition: none; }
+}
+
+/* Färgade kursrader med samma tydliga ordning och utfällning. */
+#utbildning .kurslista { border: 0; display: grid; gap: 1.15rem; }
+#utbildning .kurs {
+    background: #f3dfda;
+    color: #430f13;
+    border: 1px solid rgba(67, 15, 19, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 5px 0 rgba(67, 15, 19, 0.07);
+    overflow: hidden;
+}
+#utbildning .kurs:nth-child(1),
+#utbildning .kurs:nth-child(5) { background: #e2e8de; }
+#utbildning .kurs:nth-child(3),
+#utbildning .kurs:nth-child(6) { background: #fff2b3; }
+#utbildning .kurs:nth-child(2) { background: #430f13; color: #fff2b3; }
+#utbildning .kurs summary { padding: 1.4rem clamp(1rem, 3vw, 2rem); }
+#utbildning .kurs summary::after {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+#utbildning .kurs summary:hover::after { background: #430f13; color: #fff2b3; }
+#utbildning .kurs summary:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+#utbildning .kurs:nth-child(2) summary:hover::after { background: #fff2b3; color: #430f13; }
+#utbildning .kurs-innehall { padding-inline: clamp(1rem, 3vw, 2rem); }
+
+/* Om mig glider över den fasta heron utan ett tomt mellanrum. */
+#om { animation: none; transform: none; opacity: 1; }
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+    #hero { position: sticky; top: 0; z-index: 0; }
+    main { position: relative; z-index: 2; margin-top: 0; }
+}
+
+/* Fyll första skärmen fram till dess nederkant. */
+#hero { height: max(440px, calc(100svh - var(--hero-overkant, 140px))); }
+
+/* Mörkläge i varma vinröda och rosabruna toner. */
+body.morkt #utbildning > h2,
+body.morkt #kompetenser > h2,
+body.morkt #verktygskompetenser > h2 { color: #fff2b3; }
+body.morkt #verktygskompetenser { background: #71434a; }
+body.morkt .info-band { background: #805d64; color: #fff2b3; }
+body.morkt .sidhuvud,
+body.morkt #om,
+body.morkt #projekt,
+body.morkt #kontakt,
+body.morkt .webbplats-sidfot {
+    --text: #fff2d6;
+    color: #fff2d6;
+}
+body.morkt #kontakt .formularknapp {
+    color: #430f13;
+    background: #fff2b3;
+    border-color: #fff2b3;
+}
+body.morkt #kontakt .formularknapp:hover { background: #f3dfda; }
+body.morkt .kompetens-kontaktknapp { border-color: #fff2b3; }
+body.morkt .kompetens-kontaktknapp:focus-visible { outline-color: #fff2b3; }
+body.morkt #tema { border-color: #fff2b380; color: #fff2b3; border-radius: 999px; padding: 0.5rem 0.85rem; }

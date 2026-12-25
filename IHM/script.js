@@ -95,75 +95,75 @@ document.querySelectorAll('#utbildning .kurs').forEach((course) => {
     syncLayout();
 })();
 
-// Fernache-galleri: långsamma övergångar och manuell bläddring.
-(() => {
-    const carousel = document.querySelector('.fernache-bildspel');
-    if (!carousel) return;
-    const slides = [...carousel.querySelectorAll('.fernache-bilder img')];
-    const controls = carousel.querySelector('.fernache-kontroller');
-    const counter = carousel.querySelector('.fernache-raknare');
-    let index = 0;
-    const visibleCount = 2;
-    if (slides.length <= visibleCount) {
-        slides.forEach(slide => { slide.hidden = false; });
-        controls.hidden = true;
-        return;
-    }
+// Projektfoton med svep, pilar, tangentbord och musdragning.
+document.querySelectorAll('.foto-galleri').forEach(gallery => {
+    const track = gallery.querySelector('.foto-spar');
+    const photos = [...track.querySelectorAll('.foto-par')];
+    const photoCount = track.querySelectorAll('img').length;
+    const controls = gallery.querySelector('.foto-kontroller');
+    const counter = gallery.querySelector('.foto-raknare');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     controls.hidden = false;
-    function show(next) {
-        index = (next + slides.length) % slides.length;
-        slides.forEach((slide, i) => {
-            const position = (i - index + slides.length) % slides.length;
-            slide.hidden = position >= visibleCount;
-            slide.style.order = position;
-        });
-        counter.textContent = `${index + 1}–${Math.min(index + visibleCount, slides.length)} / ${slides.length}`;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    function go(index) {
+        const target = Math.max(0, Math.min(photos.length - 1, index));
+        track.scrollTo({ left: target * track.clientWidth, behavior: reduced.matches ? 'instant' : 'smooth' });
     }
-    const images = carousel.querySelector('.fernache-bilder');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer;
-    let hovering = false;
-    let changing = false;
-    async function change(next) {
-        if (changing) return;
-        changing = true;
-        try {
-            if (!reducedMotion.matches && images.animate) {
-                await images.animate([{ opacity: 1 }, { opacity: 0 }], {
-                    duration: 600, easing: 'ease-in-out', fill: 'forwards'
-                }).finished;
-                show(next);
-                images.getAnimations().forEach(animation => animation.cancel());
-                await images.animate([{ opacity: 0 }, { opacity: 1 }], {
-                    duration: 900, easing: 'ease-in-out'
-                }).finished;
-            } else {
-                show(next);
-            }
-        } finally {
-            changing = false;
-        }
+    function update() {
+        const index = current();
+        counter.textContent = `${index * 2 + 1}–${Math.min(index * 2 + 2, photoCount)} / ${photoCount}`;
+        controls.querySelector('[data-foto="previous"]').disabled = index === 0;
+        controls.querySelector('[data-foto="next"]').disabled = index === photos.length - 1;
     }
-    function schedule() {
-        clearInterval(timer);
-        const active = !reducedMotion.matches && !hovering && !document.hidden
-            && !carousel.contains(document.activeElement);
-        counter.setAttribute('aria-live', active ? 'off' : 'polite');
-        if (active) timer = setInterval(() => change(index + visibleCount), 7000);
-    }
-    controls.addEventListener('click', (event) => {
-        const action = event.target.closest('button')?.dataset.slide;
-        if (action === 'next' || action === 'previous') {
-            change(index + (action === 'next' ? visibleCount : -visibleCount));
-            schedule();
-        }
+    controls.addEventListener('click', event => {
+        const direction = event.target.closest('button')?.dataset.foto;
+        if (direction) go(current() + (direction === 'next' ? 1 : -1));
     });
-    carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
-    carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
-    carousel.addEventListener('focusin', schedule);
-    carousel.addEventListener('focusout', () => setTimeout(schedule, 0));
-    document.addEventListener('visibilitychange', schedule);
-    reducedMotion.addEventListener('change', schedule);
-    show(0);
-    schedule();
+    track.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        go(event.key === 'Home' ? 0 : event.key === 'End' ? photos.length - 1 : current() + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    let drag;
+    track.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        drag = { x: event.clientX, left: track.scrollLeft };
+        track.setPointerCapture(event.pointerId);
+        track.classList.add('drar');
+        event.preventDefault();
+    });
+    track.addEventListener('pointermove', event => {
+        if (drag) track.scrollLeft = drag.left + drag.x - event.clientX;
+    });
+    function finish() {
+        if (!drag) return;
+        drag = null;
+        track.classList.remove('drar');
+        go(current());
+    }
+    track.addEventListener('pointerup', finish);
+    track.addEventListener('pointercancel', finish);
+    track.addEventListener('lostpointercapture', finish);
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+});
+
+// Anpassa hero-höjden efter headerns och textbandets faktiska höjd.
+(() => {
+    const header = document.querySelector('.sidhuvud');
+    const band = document.querySelector('.info-band');
+    if (!header || !band) return;
+    function updateHeroHeight() {
+        const height = header.getBoundingClientRect().height + band.getBoundingClientRect().height;
+        document.documentElement.style.setProperty('--hero-overkant', `${height}px`);
+    }
+    updateHeroHeight();
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(updateHeroHeight);
+        observer.observe(header);
+        observer.observe(band);
+    } else {
+        window.addEventListener('resize', updateHeroHeight);
+    }
 })();
