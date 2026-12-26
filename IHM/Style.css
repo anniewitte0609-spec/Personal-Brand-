@@ -1907,11 +1907,11 @@ body.morkt #kompetenser .kompetens-kontaktknapp:focus-visible { outline-color: v
     #hero .hero-portratt { object-position: center bottom; }
 }
 
-/* Sandfärgade accenter från referenspaletten. */
+/* Ljusblå accenter från referenspaletten. */
 :is(#utbildning, #kompetenser, #verktygskompetenser),
-body.morkt :is(#utbildning, #kompetenser, #verktygskompetenser) { --moss: #ebe3da; }
+body.morkt :is(#utbildning, #kompetenser, #verktygskompetenser) { --moss: #bdc9ce; }
 :is(#utbildning, #kompetenser, #verktygskompetenser) :is(.kurs, .kompetenslista > li, .verktygslista > li):nth-child(3n + 2) { --kort-text: var(--burgundy); }
-.info-band, body.morkt .info-band { background: #ebe3da; color: #4b0714; }
+.info-band, body.morkt .info-band { background: #bdc9ce; color: #4b0714; }
 #kompetenser .kompetens-kontaktknapp:hover { color: var(--burgundy); }
 @media (max-width: 700px) {
     html { background: #430f13; }
