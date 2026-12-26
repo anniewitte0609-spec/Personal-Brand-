@@ -1906,3 +1906,15 @@ body.morkt #kompetenser .kompetens-kontaktknapp:focus-visible { outline-color: v
 @media (max-width: 700px) {
     #hero .hero-portratt { object-position: center bottom; }
 }
+
+/* Sky Blue ersätter de gröna accenterna. */
+:is(#utbildning, #kompetenser, #verktygskompetenser),
+body.morkt :is(#utbildning, #kompetenser, #verktygskompetenser) { --moss: #bdc9ce; }
+:is(#utbildning, #kompetenser, #verktygskompetenser) :is(.kurs, .kompetenslista > li, .verktygslista > li):nth-child(3n + 2) { --kort-text: var(--burgundy); }
+.info-band, body.morkt .info-band { background: #bdc9ce; color: #4b0714; }
+#kompetenser .kompetens-kontaktknapp:hover { color: var(--burgundy); }
+@media (max-width: 700px) {
+    html { background: #430f13; }
+    .sidhuvud { border-top: 0; margin-top: 0; }
+    #hero .hero-portratt { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; border: 0; border-radius: 0; }
+}
