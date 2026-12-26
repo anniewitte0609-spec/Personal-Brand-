@@ -1861,3 +1861,42 @@ body.morkt #om, body.morkt #projekt, body.morkt #kontakt {
     #hero .hero-titel { width: 100%; text-align: center; }
     #hero .hero-knapp { margin-inline: auto; }
 }
+
+/* Referenspalett: samma återkommande kortordning i alla tre sektioner. */
+:is(#utbildning, #kompetenser, #verktygskompetenser),
+body.morkt :is(#utbildning, #kompetenser, #verktygskompetenser) {
+    --burgundy: #4b0714;
+    --cherry-blossom: #deb4b5;
+    --moss: #5a522b;
+    --text: var(--burgundy);
+    --kant: var(--burgundy);
+    background: #eae7e7;
+    color: var(--burgundy);
+}
+:is(#utbildning, #kompetenser, #verktygskompetenser) > h2,
+body.morkt :is(#utbildning, #kompetenser, #verktygskompetenser) > h2 { color: var(--burgundy); }
+:is(#utbildning, #kompetenser, #verktygskompetenser) :is(.kurs, .kompetenslista > li, .verktygslista > li) {
+    background: var(--kort-bakgrund);
+    color: var(--kort-text);
+    border-color: var(--burgundy);
+    box-shadow: none;
+}
+:is(#utbildning, #kompetenser, #verktygskompetenser) :is(.kurs, .kompetenslista > li, .verktygslista > li):nth-child(3n + 1) {
+    --kort-bakgrund: var(--burgundy); --kort-text: var(--cherry-blossom);
+    background: var(--kort-bakgrund); color: var(--kort-text);
+}
+:is(#utbildning, #kompetenser, #verktygskompetenser) :is(.kurs, .kompetenslista > li, .verktygslista > li):nth-child(3n + 2) {
+    --kort-bakgrund: var(--moss); --kort-text: var(--cherry-blossom);
+    background: var(--kort-bakgrund); color: var(--kort-text);
+}
+:is(#utbildning, #kompetenser, #verktygskompetenser) :is(.kurs, .kompetenslista > li, .verktygslista > li):nth-child(3n) {
+    --kort-bakgrund: var(--cherry-blossom); --kort-text: var(--burgundy);
+    background: var(--kort-bakgrund); color: var(--kort-text);
+}
+#utbildning .kurs summary::after,
+#utbildning .kurs summary:hover::after { background: var(--kort-text); color: var(--kort-bakgrund); }
+#kompetenser .kompetens-kontaktknapp,
+body.morkt #kompetenser .kompetens-kontaktknapp { background: var(--burgundy); color: var(--cherry-blossom); border-color: var(--burgundy); }
+#kompetenser .kompetens-kontaktknapp:hover { background: var(--moss); }
+#kompetenser .kompetens-kontaktknapp:focus-visible,
+body.morkt #kompetenser .kompetens-kontaktknapp:focus-visible { outline-color: var(--burgundy); }
