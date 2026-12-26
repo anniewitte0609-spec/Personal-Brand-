@@ -1900,3 +1900,9 @@ body.morkt #kompetenser .kompetens-kontaktknapp { background: var(--burgundy); c
 #kompetenser .kompetens-kontaktknapp:hover { background: var(--moss); }
 #kompetenser .kompetens-kontaktknapp:focus-visible,
 body.morkt #kompetenser .kompetens-kontaktknapp:focus-visible { outline-color: var(--burgundy); }
+
+/* Det stående porträttet behåller motivet till höger i den breda heroytan. */
+#hero .hero-portratt { object-fit: contain; object-position: right bottom; }
+@media (max-width: 700px) {
+    #hero .hero-portratt { object-position: center bottom; }
+}
