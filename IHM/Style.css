@@ -1855,7 +1855,7 @@ body.morkt #om, body.morkt #projekt, body.morkt #kontakt {
         max-width: none;
         max-height: none;
     }
-    #hero .hero-innehall { display: grid; align-content: center; justify-items: center; gap: 1rem; }
+    #hero .hero-innehall { display: grid; align-content: start; justify-items: center; gap: 1rem; padding-top: clamp(24px, 6svh, 52px); }
     #hero .hero-namn { position: relative; top: auto; left: auto; width: 92%; text-align: center; }
     #hero .hero-text { position: relative; top: auto; bottom: auto; left: auto; width: 88%; align-items: center; text-align: center; }
     #hero .hero-titel { width: 100%; text-align: center; }
